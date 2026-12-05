@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="gold-section">
+
+    <div class="gold-contact-box">
+
+        <h2 class="gold-contact-title">★ CONTACT US</h2>
+
+        <form id="contactForm">
+
+            <input type="text" id="name" placeholder="Enter name">
+
+            <input type="email" id="email" placeholder="Enter email">
+
+            <textarea id="message" placeholder="Write your message here..."></textarea>
+
+            <button type="submit" class="gold-send-btn">
+                Send
+            </button>
+
+        </form>
+
+        <div class="gold-search-box">
+            <input type="text" placeholder="Search...">
+            <span class="gold-search-icon">🔍</span>
+        </div>
+
+        <p id="msg"></p>
+
+        <div id="savedMessages"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+    let msg = document.getElementById("msg");
+
+    if(name === ""){
+        msg.style.color = "red";
+        msg.innerHTML = "يرجى تعبئة الاسم";
+        return;
+    }
+
+    if(email === ""){
+        msg.style.color = "red";
+        msg.innerHTML = "يرجى تعبئة عنوان البريد الإلكتروني";
+        return;
+    }
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!emailPattern.test(email)){
+        msg.style.color = "red";
+        msg.innerHTML = "يرجى إدخال عنوان بريد إلكتروني صحيح";
+        return;
+    }
+
+    if(message === ""){
+        msg.style.color = "red";
+        msg.innerHTML = "يرجى كتابة الرسالة";
+        return;
+    }
+
+    msg.style.color = "green";
+    msg.innerHTML = "✓ تم إرسال الرسالة بنجاح";
+
+    let savedMessages = document.getElementById("savedMessages");
+
+    savedMessages.innerHTML += `
+    <div class="saved-card"
+    style="
+    margin-top:15px;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    background:#f9f9f9;
+    ">
+
+        <strong>Name:</strong> ${name}<br>
+        <strong>Email:</strong> ${email}<br>
+        <strong>Message:</strong> ${message}<br><br>
+
+        <button onclick="editMessage(this)">
+            ✏️ Edit
+        </button>
+
+        <button onclick="deleteMessage(this)">
+            🗑️ Delete
+        </button>
+
+    </div>
+    `;
+
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("message").value = "";
+
+});
+
+function deleteMessage(button){
+    button.parentElement.remove();
+}
+
+function editMessage(button){
+
+    let card = button.parentElement;
+
+    let name = prompt(
+        "Edit Name",
+        card.innerHTML.match(/Name:<\/strong>\s*(.*?)<br>/)[1]
+    );
+
+    let email = prompt(
+        "Edit Email",
+        card.innerHTML.match(/Email:<\/strong>\s*(.*?)<br>/)[1]
+    );
+
+    let message = prompt(
+        "Edit Message",
+        card.innerHTML.match(/Message:<\/strong>\s*(.*?)<br><br>/)[1]
+    );
+
+    if(name && email && message){
+
+        card.innerHTML = `
+        <strong>Name:</strong> ${name}<br>
+        <strong>Email:</strong> ${email}<br>
+        <strong>Message:</strong> ${message}<br><br>
+
+        <button onclick="editMessage(this)">
+            ✏️ Edit
+        </button>
+
+        <button onclick="deleteMessage(this)">
+            🗑️ Delete
+        </button>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>

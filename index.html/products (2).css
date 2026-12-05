@@ -1,0 +1,112 @@
+/* ===== MKHARRM - أقسام المنتجات الجديدة (حطّه بعد style.css) ===== */
+.pv{direction:ltr;padding:84px 0;background:#fff;color:#2b2620;overflow:hidden}
+.pv--cream{background:#fcfaf6}
+.pv figure{margin:0}
+.pv img{display:block}
+.pv-head{text-align:center;margin:0 auto 48px;padding:0 20px}
+.pv-head h2,#ringsTitle{font-family:'Cinzel',serif;font-weight:400;font-size:2rem;letter-spacing:3px;color:#b59e6f!important;margin:0 0 10px}
+.pv-head p{font-family:'Cinzel',serif;font-size:.85rem;color:#8a8178;letter-spacing:1px;margin:0}
+.pv-head p.ar{font-family:'Amiri',serif;font-size:1.2rem;letter-spacing:0}
+.pv b{font-family:'Cinzel',serif;font-weight:400;font-size:.95rem;letter-spacing:1px;display:block}
+.pv span{font-size:.8rem;color:#8a8178;display:block;margin-top:3px}
+.pv-add{margin-top:10px;padding:8px 18px;background:transparent;border:1px solid #b59e6f;color:#8a6f45;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:1.5px;cursor:pointer;transition:background .25s,color .25s}
+.pv-add:hover,.pv-add:focus-visible{background:#b59e6f;color:#fff;outline:none}
+.pv-add:active{background:#8a735a;color:#fff}
+
+/* 1) شريط يمشي بروحه */
+.pv-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pv-track{display:flex;width:max-content;animation:pvScroll 45s linear infinite}
+.pv-marquee:hover .pv-track{animation-play-state:paused}
+.pv-m-item{position:relative;flex:0 0 auto;width:260px;height:340px;margin-right:18px;overflow:hidden;border-radius:4px}
+.pv-m-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.pv-m-item:hover img{transform:scale(1.06)}
+.pv-m-item figcaption{position:absolute;inset:auto 0 0 0;padding:60px 18px 18px;color:#fff;background:linear-gradient(transparent,rgba(30,22,12,.78))}
+.pv-m-item span{color:#e8dcc4}
+.pv-m-item .pv-add{color:#fff;border-color:#e0cfa6;opacity:0;transform:translateY(8px);transition:.3s}
+.pv-m-item:hover .pv-add,.pv-m-item:focus-within .pv-add{opacity:1;transform:none}
+@keyframes pvScroll{to{transform:translateX(-50%)}}
+
+/* 2) صور ثابتة */
+.pv-static{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1150px;margin:0 auto;padding:0 24px}
+.pv-static img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.pv-static figcaption,.pv-swipe figcaption,.pv-kb figcaption{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pv-static figcaption{padding-top:14px}
+.pv-static .pv-add{margin-top:0}
+
+/* 3) عرض متبدل تلقائي */
+.pv-sp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;max-width:1100px;margin:0 auto;padding:0 24px;align-items:center}
+.pv-sp-stage{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#efe9de}
+.pv-sp-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.pv-sp-stage img.on{opacity:1}
+.pv-sp-list{list-style:none;margin:0;padding:0}
+.pv-sp-item{position:relative;display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #eadfca;cursor:pointer;opacity:.55;transition:opacity .3s}
+.pv-sp-item.active,.pv-sp-item:hover{opacity:1}
+.pv-sp-item>img{width:58px;height:58px;object-fit:cover;border-radius:50%}
+.pv-sp-item>div{flex:1}
+.pv-sp-item .pv-add{margin:0;display:none}
+.pv-sp-item.active .pv-add{display:block}
+.pv-sp-item::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#b59e6f}
+.pv-sp-item.active::after{animation:pvFill 4.5s linear forwards}
+.pv-sp:hover .pv-sp-item.active::after{animation-play-state:paused}
+@keyframes pvFill{to{width:100%}}
+
+/* 4) صور بزوم هادي مستمر (الكتابة تحت الصورة مش فوقها) */
+.pv-kb{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 32px;max-width:980px;margin:0 auto;padding:0 24px}
+.pv-kb figure{overflow:hidden;border-radius:4px;background:#fff}
+.pv-kb img{width:100%;aspect-ratio:5/4;object-fit:cover;animation:pvKen 14s ease-in-out infinite alternate}
+.pv-kb figure:nth-child(2) img{animation-delay:-3.5s}
+.pv-kb figure:nth-child(3) img{animation-delay:-7s}
+.pv-kb figure:nth-child(4) img{animation-delay:-10.5s}
+.pv-kb figcaption{position:relative;z-index:1;background:#fff;padding:16px 2px 0}
+.pv-kb .pv-add{margin-top:0}
+@keyframes pvKen{from{transform:scale(1)}to{transform:scale(1.07)}}
+
+/* 5) سحب أفقي */
+.pv-swipe-wrap{position:relative;max-width:1200px;margin:0 auto}
+.pv-swipe{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 max(24px,calc((100% - 1150px)/2));scrollbar-width:none}
+.pv-swipe::-webkit-scrollbar{display:none}
+.pv-swipe figure{flex:0 0 min(340px,78%);scroll-snap-align:start}
+.pv-swipe img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.pv-swipe figcaption{padding-top:14px}
+.pv-swipe .pv-add{margin-top:0}
+.pv-arrow{position:absolute;top:42%;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #b59e6f;background:rgba(255,255,255,.92);color:#8a6f45;font-size:24px;line-height:1;cursor:pointer}
+.pv-arrow:hover{background:#b59e6f;color:#fff}
+.pv-arrow.prev{left:12px}.pv-arrow.next{right:12px}
+
+/* 6) أقواس تعوم بهدوء */
+.pv-arches{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px;max-width:980px;margin:0 auto;padding:0 24px}
+.pv-arches figure{text-align:center}
+.pv-arch{aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 0 0 7px #c9b37e;animation:pvFloat 6s ease-in-out infinite alternate}
+.pv-arches figure:nth-child(2n) .pv-arch{animation-delay:-2s}
+.pv-arches figure:nth-child(3n) .pv-arch{animation-delay:-4s}
+.pv-arch img{width:100%;height:100%;object-fit:cover}
+.pv-arches figcaption{padding-top:26px}
+@keyframes pvFloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+
+/* رسالة الإضافة للسلة */
+.pv-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#2b2620;color:#e6d3a3;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:1px;padding:12px 22px;border-radius:4px;opacity:0;pointer-events:none;transition:.35s;z-index:9999}
+.pv-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* موبايل وتابلت */
+@media(max-width:992px){
+  .pv-static{grid-template-columns:repeat(2,1fr)}
+  .pv-sp{grid-template-columns:1fr;gap:28px}
+  .pv-sp-stage{aspect-ratio:1/1}
+  .pv-arches{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .pv{padding:56px 0}
+  .pv-head h2,#ringsTitle{font-size:1.5rem}
+  .pv-m-item{width:210px;height:290px}
+  .pv-static{gap:16px;padding:0 14px}
+  .pv-static figcaption{flex-direction:column;align-items:flex-start}
+  .pv-kb{grid-template-columns:1fr;padding:0 14px}
+  .pv-arches{gap:40px 18px;padding:0 14px}
+  .pv-arrow{display:none}
+}
+@media(hover:none){.pv-m-item .pv-add{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .pv-track,.pv-kb img,.pv-arch{animation:none}
+  .pv-marquee{overflow-x:auto}
+  .pv-sp-item.active::after{animation:none;width:100%}
+}
